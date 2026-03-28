@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a0e1a;
+  --color-navy-light: #141929;
+  --color-navy-card: #1a1f35;
+  --color-accent: #22c55e;
+  --color-accent-dim: #166534;
+}
+
+body {
+  margin: 0;
+  background: var(--color-navy);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+* { box-sizing: border-box; }
