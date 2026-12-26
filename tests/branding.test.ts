@@ -30,7 +30,7 @@ test('sichtbare Texte nennen keine alten Insur-Namen mehr', () => {
 
 // Wächter: Endpunkte, Provider-IDs, Query-Parameter, QR-Inhalt und Routen sind vor und nach
 // dem Rebranding gleich. Die Tests schlagen nur bei versehentlicher Änderung an.
-test('OAuth-Start, Provider-IDs und InsurCRM-Direktweg bleiben unverändert', () => {
+test('OAuth-Start und Provider-IDs bleiben unverändert', () => {
   const quelle = lies('src/pages/ConnectPage.tsx')
   assert.match(quelle, /const SUPABASE_URL = 'https:\/\/thejnigrwckubwdhsbwh\.supabase\.co'/)
   assert.match(quelle, /const OAUTH_START_URL = `\$\{SUPABASE_URL\}\/functions\/v1\/vision-oauth-start`/)
@@ -38,7 +38,8 @@ test('OAuth-Start, Provider-IDs und InsurCRM-Direktweg bleiben unverändert', ()
   for (const id of ['insurcrm', 'hubspot', 'zoho', 'salesforce', 'pipedrive']) {
     assert.ok(quelle.includes(`id: '${id}'`), id)
   }
-  assert.ok(quelle.includes("navigate('/connect/success?provider=insurcrm&setup=true')"))
+  // Der CRM-Direktweg führt seit dem Rebranding zum Hinweis im CRM statt zur Erfolgsseite ohne Key (tests/crm-weg.test.ts).
+  assert.ok(quelle.includes("weg.art === 'crm-hinweis'"))
   assert.ok(quelle.includes('window.location.href = data.auth_url'))
 })
 

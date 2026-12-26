@@ -3,6 +3,8 @@ import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
 import { BrandFooter, BrandHeader } from '../components/Brand'
 import { CRM_NAME, ZEICHEN_NEGATIV } from '../config/brand'
+import { CrmHinweis } from '../components/CrmHinweis'
+import { verbindungsweg } from '../config/crm-weg'
 
 const SUPABASE_URL = 'https://thejnigrwckubwdhsbwh.supabase.co'
 const OAUTH_START_URL = `${SUPABASE_URL}/functions/v1/vision-oauth-start`
@@ -18,7 +20,7 @@ interface Provider {
 }
 
 const PROVIDERS: Provider[] = [
-  { id: 'insurcrm', name: CRM_NAME, description: 'Direkte Anbindung — keine Konfiguration nötig', enabled: true, recommended: true, color: '#C9A24B', logo: ZEICHEN_NEGATIV },
+  { id: 'insurcrm', name: CRM_NAME, description: 'QR-Code direkt im CRM erzeugen', enabled: true, recommended: true, color: '#C9A24B', logo: ZEICHEN_NEGATIV },
   { id: 'hubspot', name: 'HubSpot', description: 'CRM für Vertrieb & Marketing', enabled: true, color: '#ff7a59' },
   { id: 'zoho', name: 'Zoho CRM', description: 'Cloud CRM Suite', enabled: true, color: '#e42527' },
   { id: 'salesforce', name: 'Salesforce', description: 'Enterprise CRM', enabled: false, color: '#00a1e0' },
@@ -28,23 +30,23 @@ const PROVIDERS: Provider[] = [
 export default function ConnectPage() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState<string | null>(null)
+  const [crmHinweis, setCrmHinweis] = useState(false)
   const navigate = useNavigate()
 
   async function handleConnect(provider: Provider) {
-    if (!provider.enabled) return
-    if (!email || !email.includes('@')) {
+    const weg = verbindungsweg(provider.id, provider.enabled, email)
+    if (weg.art === 'gesperrt') return
+    if (weg.art === 'crm-hinweis') {
+      setCrmHinweis(true)
+      return
+    }
+    setCrmHinweis(false)
+    if (weg.art === 'email-fehlt') {
       alert('Bitte geben Sie Ihre E-Mail-Adresse ein.')
       return
     }
 
     setLoading(provider.id)
-
-    if (provider.id === 'insurcrm') {
-      // Polarnex CRM (Provider-ID 'insurcrm'): direct — would use Supabase Auth in production
-      // For now redirect to success with placeholder
-      navigate('/connect/success?provider=insurcrm&setup=true')
-      return
-    }
 
     // External CRMs: OAuth flow
     try {
@@ -146,6 +148,12 @@ export default function ConnectPage() {
             </motion.button>
           ))}
         </div>
+
+        {crmHinweis && (
+          <div className="mt-4">
+            <CrmHinweis />
+          </div>
+        )}
 
         <BrandFooter />
       </motion.div>

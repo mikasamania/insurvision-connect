@@ -3,6 +3,8 @@ import { useSearchParams, Link } from 'react-router-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { motion } from 'framer-motion'
 import { CRM_NAME, VISION_NAME } from '../config/brand'
+import { CrmHinweis } from '../components/CrmHinweis'
+import { CRM_PROVIDER_ID } from '../config/crm-weg'
 
 const API_URL = 'https://thejnigrwckubwdhsbwh.supabase.co/functions/v1/insurvision-api'
 
@@ -31,6 +33,20 @@ export default function SuccessPage() {
     } catch {
       // Zwischenablage nicht verfügbar: Key bleibt über „Anzeigen“ lesbar.
     }
+  }
+
+  // Alte Lesezeichen auf /connect/success?provider=insurcrm&setup=true führen zum Weg im CRM statt zum Fehler.
+  if (!apiKey && provider === CRM_PROVIDER_ID) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4">
+        <div className="w-full max-w-md">
+          <CrmHinweis />
+          <p className="text-center mt-4">
+            <Link to="/connect" className="text-accent hover:underline text-sm">Zurück zur Verbindung</Link>
+          </p>
+        </div>
+      </div>
+    )
   }
 
   if (!apiKey) {
