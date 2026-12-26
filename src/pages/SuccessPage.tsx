@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { QRCodeSVG } from 'qrcode.react'
 import { motion } from 'framer-motion'
+import { CRM_NAME, VISION_NAME } from '../config/brand'
 
 const API_URL = 'https://thejnigrwckubwdhsbwh.supabase.co/functions/v1/insurvision-api'
 
@@ -12,7 +13,7 @@ export default function SuccessPage() {
   const [showKey, setShowKey] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const providerName = provider === 'insurcrm' ? 'InsurCRM'
+  const providerName = provider === 'insurcrm' ? CRM_NAME
     : provider.charAt(0).toUpperCase() + provider.slice(1) + ' CRM'
 
   const qrValue = useMemo(() => JSON.stringify({
@@ -27,7 +28,9 @@ export default function SuccessPage() {
       await navigator.clipboard.writeText(apiKey)
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
-    } catch {}
+    } catch {
+      // Zwischenablage nicht verfügbar: Key bleibt über „Anzeigen“ lesbar.
+    }
   }
 
   if (!apiKey) {
@@ -54,7 +57,7 @@ export default function SuccessPage() {
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
             transition={{ type: 'spring', delay: 0.2 }}
-            className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-accent/20 mb-4"
+            className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-500/20 mb-4"
           >
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 6 9 17l-5-5"/>
@@ -119,7 +122,7 @@ export default function SuccessPage() {
             </li>
             <li className="flex gap-2">
               <span className="text-accent font-medium">2.</span>
-              Even Hub → InsurVision installieren
+              Even Hub → {VISION_NAME} (vormals InsurVision) installieren
             </li>
             <li className="flex gap-2">
               <span className="text-accent font-medium">3.</span>

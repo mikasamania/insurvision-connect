@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useNavigate } from 'react-router-dom'
+import { BrandFooter, BrandHeader } from '../components/Brand'
+import { CRM_NAME, ZEICHEN_NEGATIV } from '../config/brand'
 
 const SUPABASE_URL = 'https://thejnigrwckubwdhsbwh.supabase.co'
 const OAUTH_START_URL = `${SUPABASE_URL}/functions/v1/vision-oauth-start`
@@ -12,10 +14,11 @@ interface Provider {
   enabled: boolean
   recommended?: boolean
   color: string
+  logo?: string
 }
 
 const PROVIDERS: Provider[] = [
-  { id: 'insurcrm', name: 'InsurCRM', description: 'Direkte Anbindung — keine Konfiguration nötig', enabled: true, recommended: true, color: '#22c55e' },
+  { id: 'insurcrm', name: CRM_NAME, description: 'Direkte Anbindung — keine Konfiguration nötig', enabled: true, recommended: true, color: '#C9A24B', logo: ZEICHEN_NEGATIV },
   { id: 'hubspot', name: 'HubSpot', description: 'CRM für Vertrieb & Marketing', enabled: true, color: '#ff7a59' },
   { id: 'zoho', name: 'Zoho CRM', description: 'Cloud CRM Suite', enabled: true, color: '#e42527' },
   { id: 'salesforce', name: 'Salesforce', description: 'Enterprise CRM', enabled: false, color: '#00a1e0' },
@@ -37,7 +40,7 @@ export default function ConnectPage() {
     setLoading(provider.id)
 
     if (provider.id === 'insurcrm') {
-      // InsurCRM: direct — would use Supabase Auth in production
+      // Polarnex CRM (Provider-ID 'insurcrm'): direct — would use Supabase Auth in production
       // For now redirect to success with placeholder
       navigate('/connect/success?provider=insurcrm&setup=true')
       return
@@ -56,7 +59,7 @@ export default function ConnectPage() {
       } else {
         navigate(`/connect/error?error=${data.error || 'unknown'}`)
       }
-    } catch (err) {
+    } catch {
       navigate('/connect/error?error=network_error')
     } finally {
       setLoading(null)
@@ -72,16 +75,10 @@ export default function ConnectPage() {
       >
         {/* Logo */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-accent/20 flex items-center justify-center">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </div>
-            <span className="text-2xl font-bold text-white">InsurVision</span>
+          <div className="mb-5">
+            <BrandHeader />
           </div>
-          <p className="text-slate-400 text-sm">
+          <p className="text-slate-300 text-sm">
             Verbinde dein CRM mit deiner Even G2 Brille
           </p>
         </div>
@@ -118,7 +115,9 @@ export default function ConnectPage() {
                   className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-sm"
                   style={{ backgroundColor: provider.color + '20', color: provider.color }}
                 >
-                  {provider.name.slice(0, 2).toUpperCase()}
+                  {provider.logo
+                    ? <img src={provider.logo} alt="" className="w-6 h-6" />
+                    : provider.name.slice(0, 2).toUpperCase()}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
@@ -148,10 +147,7 @@ export default function ConnectPage() {
           ))}
         </div>
 
-        {/* Footer */}
-        <p className="text-center text-slate-600 text-xs mt-8">
-          Powered by Insur360°
-        </p>
+        <BrandFooter />
       </motion.div>
     </div>
   )
