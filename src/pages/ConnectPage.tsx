@@ -15,7 +15,7 @@ interface Provider {
 }
 
 const PROVIDERS: Provider[] = [
-  { id: 'insurcrm', name: 'InsurCRM', description: 'Direkte Anbindung — keine Konfiguration nötig', enabled: true, recommended: true, color: '#22c55e' },
+  { id: 'insurcrm', name: 'Polarnex CRM', description: 'Direkte Anbindung — keine Konfiguration nötig', enabled: true, recommended: true, color: '#22c55e' },
   { id: 'hubspot', name: 'HubSpot', description: 'CRM für Vertrieb & Marketing', enabled: true, color: '#ff7a59' },
   { id: 'zoho', name: 'Zoho CRM', description: 'Cloud CRM Suite', enabled: true, color: '#e42527' },
   { id: 'salesforce', name: 'Salesforce', description: 'Enterprise CRM', enabled: false, color: '#00a1e0' },
@@ -79,7 +79,7 @@ export default function ConnectPage() {
                 <circle cx="12" cy="12" r="3"/>
               </svg>
             </div>
-            <span className="text-2xl font-bold text-white">InsurVision</span>
+            <span className="text-2xl font-bold text-white">Polarnex Vision</span>
           </div>
           <p className="text-slate-400 text-sm">
             Verbinde dein CRM mit deiner Even G2 Brille
@@ -150,7 +150,7 @@ export default function ConnectPage() {
 
         {/* Footer */}
         <p className="text-center text-slate-600 text-xs mt-8">
-          Powered by Insur360°
+          Powered by Polarnex
         </p>
       </motion.div>
     </div>

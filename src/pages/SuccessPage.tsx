@@ -12,7 +12,7 @@ export default function SuccessPage() {
   const [showKey, setShowKey] = useState(false)
   const [copied, setCopied] = useState(false)
 
-  const providerName = provider === 'insurcrm' ? 'InsurCRM'
+  const providerName = provider === 'insurcrm' ? 'Polarnex CRM'
     : provider.charAt(0).toUpperCase() + provider.slice(1) + ' CRM'
 
   const qrValue = useMemo(() => JSON.stringify({
@@ -119,7 +119,7 @@ export default function SuccessPage() {
             </li>
             <li className="flex gap-2">
               <span className="text-accent font-medium">2.</span>
-              Even Hub → InsurVision installieren
+              Even Hub → Polarnex Vision (bisher InsurVision) installieren
             </li>
             <li className="flex gap-2">
               <span className="text-accent font-medium">3.</span>
