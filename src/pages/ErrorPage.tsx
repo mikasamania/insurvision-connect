@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 const ERROR_MESSAGES: Record<string, string> = {
   invalid_state: 'Die Sitzung ist abgelaufen. Bitte versuchen Sie es erneut.',
   token_exchange_failed: 'Die Verbindung zum CRM konnte nicht hergestellt werden.',
-  access_denied: 'Der Zugriff wurde verweigert. Bitte erlauben Sie InsurVision den Zugriff.',
+  access_denied: 'Der Zugriff wurde verweigert. Bitte erlauben Sie Polarnex Vision den Zugriff.',
   save_failed: 'Technischer Fehler. Bitte versuchen Sie es später erneut.',
   missing_params: 'Fehlende Parameter. Bitte starten Sie den Vorgang erneut.',
   unknown_provider: 'Unbekannter CRM-Provider.',
